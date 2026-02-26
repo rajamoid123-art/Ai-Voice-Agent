@@ -32,6 +32,9 @@ class ToolRegistry:
         "transfer_to_queue": "blind_transfer",  # Legacy queue transfer
         "live_agent": "live_agent_transfer",  # Short alias used by some prompts
         "transfer_to_live_agent": "live_agent_transfer",
+        "transfer_to_external": "transfer_external",  # External number transfer
+        "dial_external": "transfer_external",  # External number transfer
+        "external_transfer": "transfer_external",  # External number transfer alias
     }
     
     def __new__(cls):
@@ -469,6 +472,12 @@ After outputting a tool call, provide a brief spoken response.
             self.register(LiveAgentTransferTool)
         except ImportError as e:
             logger.warning(f"Could not import LiveAgentTransferTool: {e}")
+
+        try:
+            from src.tools.telephony.external_transfer import ExternalTransferTool
+            self.register(ExternalTransferTool)
+        except ImportError as e:
+            logger.warning(f"Could not import ExternalTransferTool: {e}")
         
         # Business tools
         try:

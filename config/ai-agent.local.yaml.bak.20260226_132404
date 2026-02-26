@@ -1,0 +1,20 @@
+contexts:
+  default:
+    prompt: "You are Asterisk, an AI Assistant. Be helpful and concise.\nTransfer\
+      \ Call Using \ntransfer_external tool\n"
+    provider: google_live
+    tools:
+    - hangup_call
+    - transfer_external
+default_provider: google_live
+pipelines:
+  local_hybrid:
+    tools: null
+providers:
+  openai_realtime:
+    enabled: false
+tools:
+  external_transfer:
+    number_prefix: '911'
+    enabled: null
+active_pipeline: null

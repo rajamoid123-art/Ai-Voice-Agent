@@ -547,6 +547,7 @@ async def get_yaml_config():
     if not os.path.exists(settings.CONFIG_PATH):
         print("Config file not found")
         raise HTTPException(status_code=404, detail="Config file not found")
+    config_content = ""
     try:
         # Return the merged config (base + local overrides) so the editor
         # always shows the effective configuration the engine will use.

@@ -1022,7 +1022,7 @@ class Engine:
                             continue
 
                         max_concurrent = int(campaign.get("max_concurrent") or 1)
-                        max_concurrent = max(1, min(5, max_concurrent))
+                        max_concurrent = max(1, min(50, max_concurrent))
                         inflight = sum(
                             1
                             for meta in self._outbound_attempt_meta_by_attempt_id.values()

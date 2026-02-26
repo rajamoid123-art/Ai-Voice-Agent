@@ -1,0 +1,16 @@
+{
+  "google_live@8000Hz": {
+    "type": "bursty",
+    "mean_interval_ms": 461.98888147934997,
+    "max_gap_ms": 48696.285247802734,
+    "variance": 3762202.333972289,
+    "optimal_buffer_ms": 193
+  },
+  "deepgram@8000Hz": {
+    "type": "bursty",
+    "mean_interval_ms": 87.80616387899326,
+    "max_gap_ms": 1276.1409282684326,
+    "variance": 63940.18881945868,
+    "optimal_buffer_ms": 167
+  }
+}

@@ -331,7 +331,7 @@ class OutboundStore:
             timezone_name = _validate_iana_timezone_name(_as_str(payload.get("timezone")).strip() or "UTC")
             daily_start = _as_str(payload.get("daily_window_start_local")).strip() or "09:00"
             daily_end = _as_str(payload.get("daily_window_end_local")).strip() or "17:00"
-            max_concurrent = max(1, min(5, _as_int(payload.get("max_concurrent"), 1)))
+            max_concurrent = max(1, min(50, _as_int(payload.get("max_concurrent"), 1)))
             min_interval = max(0, _as_int(payload.get("min_interval_seconds_between_calls"), 5))
             default_context = _as_str(payload.get("default_context")).strip() or "default"
             vm_enabled = 1 if bool(payload.get("voicemail_drop_enabled", True)) else 0
@@ -490,7 +490,7 @@ class OutboundStore:
                 updates["timezone"] = _validate_iana_timezone_name(_as_str(updates.get("timezone")).strip() or "UTC")
 
             if "max_concurrent" in updates:
-                updates["max_concurrent"] = max(1, min(5, _as_int(updates.get("max_concurrent"), 1)))
+                updates["max_concurrent"] = max(1, min(50, _as_int(updates.get("max_concurrent"), 1)))
             if "min_interval_seconds_between_calls" in updates:
                 updates["min_interval_seconds_between_calls"] = max(
                     0, _as_int(updates.get("min_interval_seconds_between_calls"), 5)

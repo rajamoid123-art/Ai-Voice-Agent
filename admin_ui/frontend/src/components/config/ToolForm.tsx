@@ -594,6 +594,35 @@ const ToolForm = ({ config, contexts, onChange, onSaveNow }: ToolFormProps) => {
                     )}
                 </div>
 
+                {/* External Transfer Tool */}
+                <div className="border border-border rounded-lg p-4 bg-card/50">
+                    <FormSwitch
+                        label="External Transfer"
+                        description="Allow transferring calls to external phone numbers (PSTN). AI can dial any phone number."
+                        checked={config.external_transfer?.enabled ?? true}
+                        onChange={(e) => updateNestedConfig('external_transfer', 'enabled', e.target.checked)}
+                        className="mb-0 border-0 p-0 bg-transparent"
+                    />
+                    {config.external_transfer?.enabled !== false && (
+                        <div className="mt-4 pl-4 border-l-2 border-border ml-2 space-y-4">
+                            <FormInput
+                                label="Outbound Context"
+                                value={config.external_transfer?.outbound_context || 'from-internal'}
+                                onChange={(e) => updateNestedConfig('external_transfer', 'outbound_context', e.target.value)}
+                                tooltip="Dialplan context for outbound external calls. Default: from-internal"
+                                placeholder="from-internal"
+                            />
+                            <FormInput
+                                label="Number Prefix"
+                                value={config.external_transfer?.number_prefix || ''}
+                                onChange={(e) => updateNestedConfig('external_transfer', 'number_prefix', e.target.value)}
+                                tooltip="Optional prefix to add before dialing (e.g., '9' for outside line). Leave empty for direct dialing."
+                                placeholder=""
+                            />
+                        </div>
+                    )}
+                </div>
+
                 {/* Hangup Call */}
                 <div className="border border-border rounded-lg p-4 bg-card/50">
                     <FormSwitch

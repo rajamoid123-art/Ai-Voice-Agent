@@ -351,14 +351,14 @@ class GenericWebhookTool(PostCallTool):
                 messages=[
                     {
                         "role": "system",
-                        "content": f"You are a call summarizer. Summarize the following phone conversation in {max_words} words or less. Focus on: the caller's main request, key information exchanged, and the outcome. Be concise and factual."
+                        "content": f"You are a data extraction assistant. Extract the following fields from this phone conversation transcript. Return ONLY a valid JSON object with these exact keys: product_interested (Roofing/Windows/Solar/Solar Panels or empty string), caller_name (the full name the caller stated during the call, not the system caller ID), caller_address (full address with city state and zip code or empty string), callback_number (the callback phone number provided or empty string), preferred_callback_time (when they want to be called back or empty string), appointment_booked (Yes or No). Do NOT include any text outside the JSON object."
                     },
                     {
                         "role": "user",
                         "content": transcript_text
                     }
                 ],
-                max_tokens=200,
+                max_tokens=300,
                 temperature=0.3,
             )
             

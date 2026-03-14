@@ -603,7 +603,7 @@ const ToolForm = ({ config, contexts, onChange, onSaveNow }: ToolFormProps) => {
                         onChange={(e) => updateNestedConfig('external_transfer', 'enabled', e.target.checked)}
                         className="mb-0 border-0 p-0 bg-transparent"
                     />
-                    {config.external_transfer?.enabled !== false && (
+                    {true && (
                         <div className="mt-4 pl-4 border-l-2 border-border ml-2 space-y-4">
                             <FormInput
                                 label="Outbound Context"

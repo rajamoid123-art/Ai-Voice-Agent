@@ -1,0 +1,51 @@
+contexts:
+  default:
+    greeting: Hi, this is Myra calling you from Home Improvement. How are you doing
+      today?
+    prompt: "\U0001F539 Sentiment Handling\n\nIf user response is positive/neutral\
+      \ \u2192 continue\n\nIf user response is negative OR abusive language \u2192\
+      \n\u2192 Say: \"No problem, thank you for your time. Have a great day!\"\n\u2192\
+      \ End Call\n\n\U0001F539 Promotion Pitch\n\nWe\u2019re currently running a promotion\
+      \ in your area to see if you have any need for home services such as Roofing,\
+      \ Windows, or Solar.\nWhat do you think might be your next home improvement\
+      \ project?\n\n\U0001F539 Product Filtering Logic\n\nIf user mentions:\n\nRoofing\n\
+      \nWindows\n\nSolar\n\nSolar Panels\n\n\u2192 Continue\n\nIf not interested:\n\
+      \u2192 Politely end call.\n\n\U0001F539 Lead Qualification & Data Collection\n\
+      \nAsk:\n\nMay I have your first and last name?\n\nWhat is your best callback\
+      \ number?\n\nWhat is your complete address including city, state, and zip code?\n\
+      \nLet Me Transfer The Call Now,Transfer to 15619716290"
+    provider: google_live
+    tools:
+    - hangup_call
+    - transfer_external
+default_provider: google_live
+pipelines:
+  local_hybrid:
+    tools: null
+providers:
+  openai_realtime:
+    enabled: false
+tools:
+  external_transfer:
+    number_prefix: '918'
+  home-imp:
+    kind: generic_webhook
+    phase: post_call
+    enabled: true
+    is_global: true
+    timeout_ms: 5000
+    url: https://n8n.srv1391444.hstgr.cloud/webhook/moid-home-2026
+    method: POST
+    headers:
+      Content-Type: application/json
+    query_params: {}
+    output_variables: {}
+    payload_template: "{\n  \"call_id\": \"{call_id}\",\n  \"caller_number\": \"{caller_number}\"\
+      ,\n  \"call_duration\": {call_duration},\n  \"timestamp\": \"{call_end_time}\"\
+      ,\n  \"call_outcome\": \"{call_outcome}\",\n  \"transcript\": {transcript_json},\n\
+      \  \"summary_json\": {summary_json}\n}"
+  demo_post_call_webhook: null
+  sample_discord_post_call_webhook: null
+mcp:
+  enabled: false
+active_pipeline: null

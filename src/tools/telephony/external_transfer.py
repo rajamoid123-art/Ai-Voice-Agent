@@ -9,7 +9,7 @@ import re
 from typing import Dict, Any, Optional
 import structlog
 
-from ..base import Tool, ToolDefinition, ToolParameter, ToolCategory
+from ..base import Tool, ToolDefinition, ToolParameter, ToolCategory, ToolPhase
 from ..context import ToolExecutionContext
 
 logger = structlog.get_logger(__name__)
@@ -38,6 +38,7 @@ class ExternalTransferTool(Tool):
                 "Provide the full phone number exactly as given including country code."
             ),
             category=ToolCategory.TELEPHONY,
+            phase=ToolPhase.IN_CALL,
             requires_channel=True,
             max_execution_time=30,
             parameters=[
